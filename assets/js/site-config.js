@@ -3,9 +3,9 @@
  * Developed by Alfa K Developer Group
  *
  * SECURITY RULE:
- * Never place API keys, payment secrets, admin passwords, database credentials,
- * or private business financial metrics (sales, revenue, profit, order counts)
- * in this file. This file is delivered publicly to every browser visitor.
+ * Never place service_role keys, secret keys, admin passwords, or private
+ * financial metrics in this file. Only the public Supabase URL and
+ * publishable key belong here — access is strictly enforced by Postgres RLS.
  */
 window.DUKAAN_HISAB_CONFIG = {
   brand: {
@@ -17,6 +17,12 @@ window.DUKAAN_HISAB_CONFIG = {
     copyrightYear: "2026"
   },
 
+  // Safe public Supabase client settings (RLS-enforced on the server)
+  supabase: {
+    url: "https://eenxxiguzwuwdflggxap.supabase.co",
+    publishableKey: "sb_publishable_Y2X_DUkjj0ymY7V5sWQpeA__VvNFPFY"
+  },
+
   pricing: {
     isAnnounced: false,
     displayLabel: "Coming Soon",
@@ -26,8 +32,6 @@ window.DUKAAN_HISAB_CONFIG = {
   },
 
   release: {
-    // Leave downloadUrl empty ("") until the real signed Windows EXE is uploaded.
-    // While empty, the Download page disables direct download so no fake link is shown.
     isPublished: false,
     version: "Not Yet Published",
     releaseDate: "To Be Announced",
@@ -41,14 +45,12 @@ window.DUKAAN_HISAB_CONFIG = {
   },
 
   demo: {
-    // Set videoType to "mp4" (local/hosted file URL) or "youtube" (embed URL) once recorded.
-    videoType: "none", // "none" | "mp4" | "youtube"
+    videoType: "none",
     videoUrl: "",
     posterUrl: ""
   },
 
-  // Set `src` to a real screenshot path (e.g. "assets/images/screenshots/dashboard.png")
-  // only after capturing it from the actual Dukaan Hisab Windows application.
+  // Default fallback screenshot slots shown until real images are uploaded via Team Admin
   screenshots: [
     {
       id: "dashboard",
@@ -100,20 +102,16 @@ window.DUKAAN_HISAB_CONFIG = {
     }
   ],
 
-  // Configure your HTTPS backend API base URL when ready for live production use.
-  // Keep empty ("") while running as a static preview site.
   backend: {
-    apiBaseUrl: "",
+    apiBaseUrl: "https://eenxxiguzwuwdflggxap.supabase.co",
     paymentGatewayConfigured: false,
-    paymentGatewayName: "Pending Backend Configuration",
+    paymentGatewayName: "Pending Payment Gateway Setup",
     licenseDeliveryConfigured: false,
-    contactApiConfigured: false,
+    contactApiConfigured: true,
     endpoints: {
       createOrder: "/api/orders/create",
       verifyPayment: "/api/payments/verify",
-      contactSubmit: "/api/contact",
-      adminLogin: "/api/admin/auth/login",
-      adminSession: "/api/admin/auth/session"
+      contactSubmit: "/rest/v1/contact_messages"
     }
   }
 };

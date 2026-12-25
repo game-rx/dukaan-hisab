@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Private Admin Panel — Dukaan Hisab | Owner Only</title>
+  <title>Team Login &amp; Admin Panel — Dukaan Hisab</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,63 +14,64 @@
 </head>
 <body class="admin-body">
 
-  <!-- Secure Authentication Gate (Zero Frontend Passwords) -->
+  <!-- Secure Supabase Auth Login Gate -->
   <section class="admin-auth-screen" id="admin-auth-screen">
     <div class="admin-auth-card">
       <div style="margin-bottom:22px;">
         <img src="../assets/images/logo.svg" alt="Dukaan Hisab" height="42" />
       </div>
-      <span class="badge badge-navy" style="margin-bottom:10px;">Owner Admin Console</span>
-      <h2 style="font-size:1.45rem;margin-bottom:6px;">Secure Sign In Required</h2>
-      <p class="text-muted" style="font-size:0.9rem;">Authorized Alfa K Developer Group administrators only. Financial and order data must never be exposed publicly.</p>
+      <span class="badge badge-navy" style="margin-bottom:10px;">Authorized Team Only</span>
+      <h2 style="font-size:1.45rem;margin-bottom:6px;">Team Login</h2>
+      <p class="text-muted" style="font-size:0.9rem;">Sign in with your authorized Supabase email &amp; password to upload screenshots, publish Windows <code>.EXE</code> releases, and manage Dukaan Hisab.</p>
 
       <form id="admin-login-form" novalidate style="margin-top:20px;">
         <div class="form-group">
-          <label for="admin-email">Admin Email</label>
-          <input type="email" id="admin-email" class="form-control" placeholder="admin@yourdomain.com" autocomplete="username" required />
+          <label for="admin-email">Team Email</label>
+          <input type="email" id="admin-email" class="form-control" placeholder="owner@yourdomain.com" autocomplete="username" required />
         </div>
         <div class="form-group">
           <label for="admin-password">Password</label>
           <input type="password" id="admin-password" class="form-control" placeholder="••••••••••••" autocomplete="current-password" required />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In via Secure Server</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In Securely</button>
       </form>
 
       <div id="admin-auth-feedback" style="display:none;"></div>
 
-      <hr style="border:0;border-top:1px solid var(--slate-200);margin:22px 0;" />
-
-      <div style="font-size:0.84rem;color:var(--slate-600);">
-        <p style="margin-bottom:10px;"><strong>Design Preview:</strong> Inspect the empty admin panel UI layout (contains zero real data, zero fake sales/revenue, and no authentication bypass):</p>
-        <button type="button" id="admin-ui-preview-btn" class="btn btn-outline btn-sm" style="width:100%;">Inspect Empty UI Layout</button>
-        <a href="../index.html" class="btn btn-sm" style="width:100%;margin-top:8px;color:var(--slate-500);">&larr; Return to Public Website</a>
+      <div class="alert alert-info mt-3" style="font-size:0.82rem;">
+        <div>
+          <strong>First-Time Security:</strong> Passwords are never stored in GitHub or frontend code. Only emails created inside Supabase Auth <em>and</em> added to <code>public.team_members</code> can access this panel.
+        </div>
       </div>
+
+      <a href="../index.html" class="btn btn-sm" style="width:100%;margin-top:12px;color:var(--slate-500);">&larr; Back to Public Website</a>
     </div>
   </section>
 
-  <!-- Private Admin Workspace Layout (Loaded Strictly After Server Auth in Production) -->
+  <!-- Private Authenticated Admin Workspace -->
   <div class="admin-shell" id="admin-shell">
     <aside class="admin-sidebar" id="admin-sidebar">
       <div style="padding:4px 6px 12px;border-bottom:1px solid rgba(255,255,255,0.1);">
         <img src="../assets/images/logo-light.svg" alt="Dukaan Hisab" height="36" />
-        <div style="font-size:0.72rem;color:#93C5FD;margin-top:8px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Private Admin Console</div>
+        <div style="font-size:0.72rem;color:#93C5FD;margin-top:8px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Live Team Console</div>
       </div>
 
       <nav class="admin-sidebar-nav" aria-label="Admin Navigation">
         <button type="button" class="admin-nav-btn active" data-admin-tab="overview">Overview (Private)</button>
-        <button type="button" class="admin-nav-btn" data-admin-tab="software">Software Info</button>
-        <button type="button" class="admin-nav-btn" data-admin-tab="screenshots">Screenshots</button>
-        <button type="button" class="admin-nav-btn" data-admin-tab="releases">Versions &amp; EXE Files</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="screenshots">Screenshots Upload</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="releases">Versions &amp; EXE Upload</button>
         <button type="button" class="admin-nav-btn" data-admin-tab="pricing">Pricing Management</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="software">Software Info</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="content">Demo Video URL</button>
         <button type="button" class="admin-nav-btn" data-admin-tab="faqs">Manage FAQs</button>
         <button type="button" class="admin-nav-btn" data-admin-tab="messages">Support Messages</button>
         <button type="button" class="admin-nav-btn" data-admin-tab="orders">Orders (Private)</button>
         <button type="button" class="admin-nav-btn" data-admin-tab="licenses">License Keys</button>
-        <button type="button" class="admin-nav-btn" data-admin-tab="content">Website Content</button>
       </nav>
 
-      <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);">
-        <button type="button" id="admin-logout-btn" class="btn btn-outline-light btn-sm" style="width:100%;">Exit / Sign Out</button>
+      <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:8px;">
+        <a href="../index.html" target="_blank" class="btn btn-outline-light btn-sm" style="width:100%;">View Live Website</a>
+        <button type="button" id="admin-logout-btn" class="btn btn-outline-light btn-sm" style="width:100%;">Sign Out</button>
       </div>
     </aside>
 
@@ -80,96 +81,141 @@
           <button type="button" class="btn btn-outline btn-sm admin-menu-toggle" id="admin-menu-toggle">Menu</button>
           <h3 id="admin-page-title" style="margin:0;">Overview (Private)</h3>
         </div>
-        <span class="badge badge-warning">UI Layout Preview &bull; Backend Not Connected</span>
+        <span class="badge badge-success" id="admin-user-badge">Authenticated</span>
       </header>
 
       <div class="admin-content">
-        <div class="alert alert-danger" style="margin-bottom:22px;">
-          <div><strong>Security &amp; Privacy Notice:</strong> This is a static UI design preview only. Before deploying live, protect <code>/admin</code> behind HTTPS server-side authentication (hashed passwords, MFA, HttpOnly session cookies, and role checks). Never expose sales, revenue, profit, or customer order tables on public endpoints.</div>
-        </div>
-
         <!-- Overview -->
         <section class="admin-panel active" id="panel-overview">
           <div class="admin-stat-grid">
-            <div class="admin-stat"><span>Current Public Version</span><strong>Unpublished</strong></div>
-            <div class="admin-stat"><span>Public Price Status</span><strong>Coming Soon</strong></div>
-            <div class="admin-stat"><span>Orders (Private API)</span><strong>Server Required</strong></div>
-            <div class="admin-stat"><span>Revenue (Private API)</span><strong>Server Required</strong></div>
+            <div class="admin-stat"><span>Live Version</span><strong id="stat-version">Loading...</strong></div>
+            <div class="admin-stat"><span>Public Price</span><strong id="stat-price-status">Loading...</strong></div>
+            <div class="admin-stat"><span>Uploaded Screenshots</span><strong id="stat-shots-count">0</strong></div>
+            <div class="admin-stat"><span>Unread Support Msgs</span><strong id="stat-messages-count">0</strong></div>
           </div>
           <div class="admin-card">
-            <h3>Admin Backend Checklist</h3>
-            <ul class="check-list">
-              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg><span>Connect authenticated backend endpoints listed in <code>BACKEND-INTEGRATION-GUIDE.md</code>.</span></li>
-              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg><span>Keep sales, earnings, profit, and paid order counts strictly behind authenticated admin APIs.</span></li>
-              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg><span>Store signed Windows EXE files in controlled cloud object storage with SHA-256 verification.</span></li>
-            </ul>
+            <h3>Welcome to Dukaan Hisab Team Console</h3>
+            <p class="text-muted">Every change you save here updates the live website immediately through Supabase. Private orders, license keys, and support messages are strictly locked behind Row-Level Security so public visitors can never see them.</p>
           </div>
         </section>
 
-        <!-- Software Info -->
-        <section class="admin-panel" id="panel-software">
-          <div class="admin-card">
-            <h3>Manage Software Information</h3>
-            <p class="text-muted">Changes require backend persistence to update public metadata.</p>
-            <form class="admin-preview-form mt-3">
-              <div class="form-grid">
-                <div class="form-group"><label>Software Name</label><input class="form-control" value="Dukaan Hisab" /></div>
-                <div class="form-group"><label>Developer Name</label><input class="form-control" value="Alfa K Developer Group" /></div>
-              </div>
-              <div class="form-group"><label>Official Support Email</label><input class="form-control" value="dukaanhisaab@gmail.com" /></div>
-              <button type="submit" class="btn btn-primary btn-sm">Save Software Info (Backend Required)</button>
-              <div class="alert alert-warning mt-2 admin-form-notice" style="display:none;">Connect backend API <code>PUT /api/admin/software</code> to save changes.</div>
-            </form>
-          </div>
-        </section>
-
-        <!-- Screenshots -->
+        <!-- Screenshots Upload -->
         <section class="admin-panel" id="panel-screenshots">
           <div class="admin-card">
-            <h3>Manage Software Screenshots</h3>
-            <p class="text-muted">Upload real Windows application captures and assign categories (Dashboard, Billing, Inventory, Parties, Reports).</p>
-            <form class="admin-preview-form mt-3">
+            <h3>Upload Real Software Screenshot</h3>
+            <p class="text-muted">PNG, JPEG, or WebP (max 10 MB). Stored securely in Supabase Storage and shown live on Home &amp; Screenshots pages.</p>
+            <form id="form-upload-screenshot" class="mt-3">
               <div class="form-grid">
-                <div class="form-group"><label>Title</label><input class="form-control" placeholder="e.g. GST Invoice Screen" /></div>
-                <div class="form-group"><label>Category</label><select class="form-control"><option>overview</option><option>billing</option><option>inventory</option><option>parties</option><option>reports</option></select></div>
+                <div class="form-group"><label for="shot-title-en">Title (English) <span class="req">*</span></label><input id="shot-title-en" class="form-control" placeholder="e.g. Main Business Dashboard" required /></div>
+                <div class="form-group"><label for="shot-title-hi">Title (Hindi)</label><input id="shot-title-hi" class="form-control" placeholder="e.g. मुख्य बिज़नेस डैशबोर्ड" /></div>
               </div>
-              <div class="form-group"><label>Screenshot Image File (PNG/WebP)</label><input type="file" accept="image/png,image/webp,image/jpeg" class="form-control" /></div>
-              <button type="submit" class="btn btn-primary btn-sm">Upload Screenshot (Backend Required)</button>
-              <div class="alert alert-warning mt-2 admin-form-notice" style="display:none;">Connect authenticated file upload storage endpoint before uploading images.</div>
+              <div class="form-grid">
+                <div class="form-group"><label for="shot-category">Category</label>
+                  <select id="shot-category" class="form-control">
+                    <option value="overview">Dashboard (overview)</option>
+                    <option value="billing">Billing &amp; Invoice</option>
+                    <option value="inventory">Products &amp; Stock</option>
+                    <option value="parties">Customers &amp; Suppliers</option>
+                    <option value="reports">Reports &amp; Cash</option>
+                  </select>
+                </div>
+                <div class="form-group"><label for="shot-file">Screenshot Image <span class="req">*</span></label><input type="file" id="shot-file" accept="image/png,image/webp,image/jpeg" class="form-control" required /></div>
+              </div>
+              <div class="form-group"><label for="shot-desc">Description</label><input id="shot-desc" class="form-control" placeholder="Short caption describing this real screen" /></div>
+              <div class="form-group">
+                <label class="checkbox-row"><input type="checkbox" id="shot-is-hero" /><span>Use this screenshot as the <strong>Home Page Hero Dashboard Preview</strong></span></label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Upload Screenshot</button>
+              <div id="notice-screenshot" style="display:none;"></div>
             </form>
           </div>
+          <div id="admin-screenshots-list"></div>
         </section>
 
-        <!-- Releases & Download Files -->
+        <!-- Versions & EXE Upload -->
         <section class="admin-panel" id="panel-releases">
           <div class="admin-card">
-            <h3>Update Software Versions &amp; Download Files</h3>
-            <p class="text-muted">Publish verified Windows <code>.EXE</code> installers with version number, file size, release notes, and SHA-256 checksum.</p>
-            <form class="admin-preview-form mt-3">
+            <h3>Publish Windows EXE Release</h3>
+            <p class="text-muted">Upload your signed Windows <code>.EXE</code> directly (up to <strong>50 MB</strong> on Supabase Free Tier), <strong>OR</strong> paste a GitHub Releases / CDN <code>https://</code> link for larger installers.</p>
+            <form id="form-publish-release" class="mt-3">
               <div class="form-grid">
-                <div class="form-group"><label>Version Number</label><input class="form-control" placeholder="e.g. 1.0.0" /></div>
-                <div class="form-group"><label>File Size</label><input class="form-control" placeholder="e.g. 42.5 MB" /></div>
+                <div class="form-group"><label for="rel-version">Version Number <span class="req">*</span></label><input id="rel-version" class="form-control" placeholder="e.g. 1.0.0" required /></div>
+                <div class="form-group"><label for="rel-file-size">Display File Size</label><input id="rel-file-size" class="form-control" placeholder="Auto-filled on upload, or e.g. 64.2 MB" /></div>
               </div>
-              <div class="form-group"><label>SHA-256 Checksum</label><input class="form-control" placeholder="64-character SHA-256 hash" /></div>
-              <div class="form-group"><label>Release Notes</label><textarea class="form-control" placeholder="List verified changes in this version..."></textarea></div>
-              <button type="submit" class="btn btn-primary btn-sm">Publish Release (Backend Required)</button>
-              <div class="alert alert-warning mt-2 admin-form-notice" style="display:none;">Connect backend release endpoint to publish EXE download links.</div>
+              <div class="form-group"><label for="rel-file">Option A: Upload .EXE / .ZIP File (max 50 MB)</label><input type="file" id="rel-file" accept=".exe,.zip" class="form-control" /></div>
+              <div class="form-group"><label for="rel-external-url">Option B: External HTTPS Download Link (for &gt;50 MB files)</label><input type="url" id="rel-external-url" class="form-control" placeholder="https://github.com/game-rx/dukaan-hisab/releases/download/v1.0.0/DukaanHisab-Setup.exe" /></div>
+              <div class="form-group"><label for="rel-sha256">SHA-256 Checksum (optional, recommended)</label><input id="rel-sha256" class="form-control" placeholder="64-character SHA-256 hash" /></div>
+              <div class="form-group"><label for="rel-notes">Release Notes / Changelog</label><textarea id="rel-notes" class="form-control" placeholder="What's included in this release..."></textarea></div>
+              <div class="form-group">
+                <label class="checkbox-row"><input type="checkbox" id="rel-is-current" checked /><span>Set as the <strong>current live download</strong> on the Download page</span></label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Publish Release</button>
+              <div id="notice-release" style="display:none;"></div>
             </form>
+          </div>
+          <div class="admin-card">
+            <h3>Published Releases</h3>
+            <div class="table-wrap mt-2">
+              <table><thead><tr><th>Version</th><th>File</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="admin-releases-tbody"><tr><td colspan="5" class="text-muted">Loading...</td></tr></tbody></table>
+            </div>
           </div>
         </section>
 
         <!-- Pricing -->
         <section class="admin-panel" id="panel-pricing">
           <div class="admin-card">
-            <h3>Manage Pricing</h3>
-            <p class="text-muted">Current public state: <strong>Coming Soon</strong> (One-Time Payment &bull; Lifetime License).</p>
-            <form class="admin-preview-form mt-3">
+            <h3>Manage Official Pricing</h3>
+            <form id="form-pricing" class="mt-3">
               <div class="form-grid">
-                <div class="form-group"><label>Pricing Visibility</label><select class="form-control"><option>Coming Soon (Hide Price)</option><option>Announced (Show Official Price)</option></select></div>
-                <div class="form-group"><label>Official Price (INR)</label><input type="number" class="form-control" placeholder="Set only when ready to announce" /></div>
+                <div class="form-group"><label for="set-price-announced">Pricing Visibility</label>
+                  <select id="set-price-announced" class="form-control">
+                    <option value="false">Coming Soon (Hide Price)</option>
+                    <option value="true">Announced (Show Official Price)</option>
+                  </select>
+                </div>
+                <div class="form-group"><label for="set-price-inr">Official Price (INR)</label><input type="number" step="0.01" id="set-price-inr" class="form-control" placeholder="Set only when ready" /></div>
               </div>
-              <button type="submit" class="btn btn-primary btn-sm">Update Pricing (Backend Required)</button>
-              <div class="alert alert-warning mt-2 admin-form-notice" style="display:none;">Connect backend pricing endpoint before updating live prices.</div>
+              <div class="form-grid">
+                <div class="form-group"><label for="set-price-en">Fallback Label (English)</label><input id="set-price-en" class="form-control" value="Coming Soon" /></div>
+                <div class="form-group"><label for="set-price-hi">Fallback Label (Hindi)</label><input id="set-price-hi" class="form-control" value="जल्द आ रहा है" /></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Save Pricing</button>
+              <div id="notice-pricing" style="display:none;"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Software Info -->
+        <section class="admin-panel" id="panel-software">
+          <div class="admin-card">
+            <h3>Software Information</h3>
+            <form id="form-software-info" class="mt-3">
+              <div class="form-grid">
+                <div class="form-group"><label for="set-software-name">Software Name</label><input id="set-software-name" class="form-control" required /></div>
+                <div class="form-group"><label for="set-developer-name">Developer Name</label><input id="set-developer-name" class="form-control" required /></div>
+              </div>
+              <div class="form-group"><label for="set-support-email">Support Email</label><input type="email" id="set-support-email" class="form-control" required /></div>
+              <button type="submit" class="btn btn-primary btn-sm">Save Software Info</button>
+              <div id="notice-software-info" style="display:none;"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Demo Video Content -->
+        <section class="admin-panel" id="panel-content">
+          <div class="admin-card">
+            <h3>Official Software Demo Video</h3>
+            <form id="form-content" class="mt-3">
+              <div class="form-group"><label for="set-demo-type">Video Type</label>
+                <select id="set-demo-type" class="form-control">
+                  <option value="none">None (Show Placeholder Slot)</option>
+                  <option value="youtube">YouTube Embed URL</option>
+                  <option value="mp4">Direct HTTPS MP4 URL</option>
+                </select>
+              </div>
+              <div class="form-group"><label for="set-demo-url">Video URL</label><input type="url" id="set-demo-url" class="form-control" placeholder="https://www.youtube.com/embed/YOUR_VIDEO_ID" /></div>
+              <button type="submit" class="btn btn-primary btn-sm">Save Demo Video</button>
+              <div id="notice-content" style="display:none;"></div>
             </form>
           </div>
         </section>
@@ -177,56 +223,57 @@
         <!-- FAQs -->
         <section class="admin-panel" id="panel-faqs">
           <div class="admin-card">
-            <h3>Manage FAQs</h3>
-            <p class="text-muted">Add, edit, or reorder Frequently Asked Questions displayed on the public FAQ page.</p>
-            <div class="table-wrap mt-3"><table><thead><tr><th>Question</th><th>Status</th></tr></thead><tbody><tr><td colspan="2" class="text-muted">Connect backend database API to load editable FAQ records.</td></tr></tbody></table></div>
+            <h3>Add New FAQ</h3>
+            <form id="form-add-faq" class="mt-2">
+              <div class="form-group"><label for="faq-q">Question</label><input id="faq-q" class="form-control" placeholder="Enter question" required /></div>
+              <div class="form-group"><label for="faq-a">Answer</label><textarea id="faq-a" class="form-control" placeholder="Enter clear, accurate answer" required></textarea></div>
+              <button type="submit" class="btn btn-primary btn-sm">Add FAQ</button>
+              <div id="notice-faq" style="display:none;"></div>
+            </form>
+          </div>
+          <div class="admin-card">
+            <h3>Live FAQs</h3>
+            <div class="table-wrap mt-2">
+              <table><thead><tr><th>Question &amp; Answer</th><th>Status</th><th>Action</th></tr></thead><tbody id="admin-faqs-tbody"><tr><td colspan="3" class="text-muted">Loading...</td></tr></tbody></table>
+            </div>
           </div>
         </section>
 
-        <!-- Messages -->
+        <!-- Support Messages -->
         <section class="admin-panel" id="panel-messages">
           <div class="admin-card">
             <h3>Customer Support Messages (Private)</h3>
-            <p class="text-muted">Customer inquiries submitted via Contact Us or synced from <code>dukaanhisaab@gmail.com</code>.</p>
-            <div class="table-wrap mt-3"><table><thead><tr><th>Sender</th><th>Subject</th><th>Date</th><th>Status</th></tr></thead><tbody><tr><td colspan="4" class="text-muted">No messages loaded — server-side authentication required.</td></tr></tbody></table></div>
+            <div class="table-wrap mt-2">
+              <table><thead><tr><th>Sender</th><th>Subject &amp; Message</th><th>Date</th><th>Status</th></tr></thead><tbody id="admin-messages-tbody"><tr><td colspan="4" class="text-muted">Loading...</td></tr></tbody></table>
+            </div>
           </div>
         </section>
 
         <!-- Orders -->
         <section class="admin-panel" id="panel-orders">
           <div class="admin-card">
-            <h3>Orders &amp; Private Financial Records</h3>
-            <p class="text-muted">Strictly admin-only. Never expose order counts, revenue, earnings, or profit to the public storefront.</p>
-            <div class="table-wrap mt-3"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Payment Status</th><th>License Issued</th></tr></thead><tbody><tr><td colspan="4" class="text-muted">Protected — connect authenticated admin backend API to view orders.</td></tr></tbody></table></div>
+            <h3>Orders (Strictly Private)</h3>
+            <p class="text-muted">Never exposed on public endpoints. Populated once payment gateway webhook is connected. Total rows: <strong id="stat-orders-count">0</strong></p>
+            <div class="table-wrap mt-2">
+              <table><thead><tr><th>Order Ref</th><th>Customer</th><th>Status</th><th>Amount</th></tr></thead><tbody id="admin-orders-tbody"><tr><td colspan="4" class="text-muted">Loading...</td></tr></tbody></table>
+            </div>
           </div>
         </section>
 
         <!-- Licenses -->
         <section class="admin-panel" id="panel-licenses">
           <div class="admin-card">
-            <h3>Manage License Keys</h3>
-            <p class="text-muted">Generate, verify, revoke, or re-send Lifetime License keys strictly on the backend server.</p>
-            <div class="table-wrap mt-3"><table><thead><tr><th>Key Hash / Prefix</th><th>Assigned Order</th><th>Device Status</th><th>State</th></tr></thead><tbody><tr><td colspan="4" class="text-muted">Protected — connect server-side license manager API.</td></tr></tbody></table></div>
-          </div>
-        </section>
-
-        <!-- Content -->
-        <section class="admin-panel" id="panel-content">
-          <div class="admin-card">
-            <h3>Manage Website Content</h3>
-            <p class="text-muted">Edit Hindi &amp; English hero copy, demo video URL, legal effective dates, and launch announcements via backend CMS.</p>
-            <form class="admin-preview-form mt-3">
-              <div class="form-group"><label>Demo Video Type</label><select class="form-control"><option value="none">None (Placeholder)</option><option value="youtube">YouTube Embed URL</option><option value="mp4">Direct MP4 URL</option></select></div>
-              <div class="form-group"><label>Demo Video URL</label><input class="form-control" placeholder="https://..." /></div>
-              <button type="submit" class="btn btn-primary btn-sm">Update Content (Backend Required)</button>
-              <div class="alert alert-warning mt-2 admin-form-notice" style="display:none;">Connect backend CMS endpoint to persist content updates.</div>
-            </form>
+            <h3>License Keys (Strictly Private)</h3>
+            <div class="table-wrap mt-2">
+              <table><thead><tr><th>Key Prefix</th><th>Assigned Email</th><th>Status</th></tr></thead><tbody id="admin-licenses-tbody"><tr><td colspan="3" class="text-muted">Loading...</td></tr></tbody></table>
+            </div>
           </div>
         </section>
       </div>
     </main>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../assets/js/site-config.js"></script>
   <script src="../assets/js/admin.js"></script>
 </body>

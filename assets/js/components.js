@@ -76,6 +76,10 @@
             <button type="button" class="lang-btn" data-set-lang="en">EN</button>
             <button type="button" class="lang-btn" data-set-lang="hi">हिंदी</button>
           </div>
+          <a href="admin/index.html" class="btn btn-outline btn-sm btn-header-buy" title="Authorized Team Login">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="lang-en">Team Login</span><span class="lang-hi">टीम लॉगिन</span>
+          </a>
           <a href="buy.html" class="btn btn-primary btn-sm btn-header-buy">
             <span class="lang-en">Buy Now</span><span class="lang-hi">खरीदें</span>
           </a>
@@ -125,8 +129,9 @@
           <a href="license-agreement.html" class="mobile-nav-link${isActive("license-agreement.html")}">License Agreement</a>
         </div>
 
-        <div style="margin-top:auto;padding-top:12px;">
+        <div style="margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px;">
           <a href="buy.html" class="btn btn-primary" style="width:100%;">Buy Software</a>
+          <a href="admin/index.html" class="btn btn-outline btn-sm" style="width:100%;">Team Login (Admin)</a>
         </div>
       </div>
     </div>`;
@@ -171,6 +176,7 @@
               <li><a href="buy.html">Buy Software</a></li>
               <li><a href="faq.html">FAQ</a></li>
               <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="admin/index.html">Team Login</a></li>
             </ul>
           </div>
 

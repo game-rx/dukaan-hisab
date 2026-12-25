@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Software — Dukaan Hisab</title>
+  <meta name="description" content="Dukaan Hisab purchase workflow for Windows Desktop Software. Backend-ready order and license key delivery architecture." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-lang="en">
+  <div id="site-header-slot"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Buy Software</span></nav>
+        <h1><span class="lang-en">Buy Dukaan Hisab</span><span class="lang-hi">Dukaan Hisab खरीदें</span></h1>
+        <p><span class="lang-en">Order details form prepared for secure payment gateway and automated license key delivery integration.</span><span class="lang-hi">सुरक्षित पेमेंट गेटवे और लाइसेंस की डिलीवरी इंटीग्रेशन के लिए तैयार ऑर्डर फ़ॉर्म।</span></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="alert alert-warning" style="margin-bottom:32px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <strong>Payment Gateway Not Connected Yet:</strong> Official pricing is <strong>Coming Soon</strong> and the payment gateway backend is not yet configured. Submitting this form validates your fields and previews the order-confirmation instructions page — <strong>it does not charge money, process a payment, or generate a fake payment success.</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="grid-template-columns:1.25fr 0.75fr;align-items:start;gap:32px;">
+          <div class="card card-static">
+            <h2>Customer &amp; Purchase Details</h2>
+            <p class="text-muted">Fields marked with <span class="req">*</span> are required for order creation and license key delivery once checkout is activated.</p>
+
+            <form id="buy-software-form" novalidate>
+              <div class="form-group">
+                <label for="buyer-name">Full Name <span class="req">*</span></label>
+                <input type="text" id="buyer-name" name="name" class="form-control" placeholder="Enter your full name" autocomplete="name" required />
+                <span class="form-error">Please enter your full name (at least 2 characters).</span>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="buyer-email">Email Address <span class="req">*</span></label>
+                  <input type="email" id="buyer-email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+                  <span class="form-hint">License key &amp; download link will be sent here.</span>
+                  <span class="form-error">Please enter a valid email address.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="buyer-mobile">Mobile Number <span class="req">*</span></label>
+                  <input type="tel" id="buyer-mobile" name="mobile" class="form-control" placeholder="10-digit Indian mobile number" autocomplete="tel" required />
+                  <span class="form-error">Please enter a valid 10-digit mobile number.</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="buyer-business">Shop / Business Name (Optional)</label>
+                <input type="text" id="buyer-business" name="business" class="form-control" placeholder="e.g. Sharma General Store" autocomplete="organization" />
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="buyer-terms" required />
+                  <span>I have read and agree to the <a href="terms.html" target="_blank">Terms &amp; Conditions</a>, <a href="privacy-policy.html" target="_blank">Privacy Policy</a>, <a href="refund-policy.html" target="_blank">Refund &amp; Cancellation Policy</a>, and <a href="license-agreement.html" target="_blank">License Agreement</a>.</span>
+                </label>
+                <span class="form-error" id="buyer-terms-error">Please accept the policies to continue.</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+                Continue to Order Status Preview
+              </button>
+              <p class="form-hint text-center mt-2 mb-0">No customer personal details are stored in frontend browser storage.</p>
+
+              <div id="buy-form-feedback" class="alert alert-info mt-3" style="display:none;"></div>
+            </form>
+          </div>
+
+          <aside>
+            <div class="card card-navy card-static">
+              <h3>Order Summary</h3>
+              <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.12);">
+                <span style="color:#CBD5E1;">Software</span>
+                <strong>Dukaan Hisab (Windows)</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.12);">
+                <span style="color:#CBD5E1;">License Type</span>
+                <strong>Lifetime License</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.12);">
+                <span style="color:#CBD5E1;">Billing Model</span>
+                <strong>One-Time Payment</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:16px 0;">
+                <span style="color:#CBD5E1;">Total Payable</span>
+                <strong style="color:#93C5FD;font-size:1.2rem;" data-config-price="true">Coming Soon</strong>
+              </div>
+              <div class="badge badge-warning" style="width:100%;justify-content:center;padding:8px;">Payment Gateway Pending Setup</div>
+            </div>
+
+            <div class="card card-static mt-3">
+              <h4>How Live Checkout Will Work</h4>
+              <ol style="padding-left:18px;font-size:0.9rem;color:var(--slate-600);display:flex;flex-direction:column;gap:8px;">
+                <li>Backend creates a secure order record &amp; returns payment gateway session.</li>
+                <li>Customer completes payment on the official gateway checkout page.</li>
+                <li>Server verifies payment signature via webhook (never trusted from frontend).</li>
+                <li>License key &amp; Windows EXE download instructions are emailed automatically.</li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

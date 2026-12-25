@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software Screenshots — Dukaan Hisab</title>
+  <meta name="description" content="Official Dukaan Hisab Windows desktop software screenshot gallery. Real screenshots only — zero fake mockups." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-lang="en">
+  <div id="site-header-slot"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Software Screenshots</span></nav>
+        <h1><span class="lang-en">Software Screenshots</span><span class="lang-hi">सॉफ़्टवेयर स्क्रीनशॉट्स</span></h1>
+        <p><span class="lang-en">Official visual gallery reserved strictly for real captures taken from Dukaan Hisab Windows desktop software.</span><span class="lang-hi">केवल असली Dukaan Hisab Windows डेस्कटॉप सॉफ़्टवेयर से लिए गए वास्तविक स्क्रीनशॉट्स की आधिकारिक गैलरी।</span></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="alert alert-warning" style="margin-bottom:32px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <strong>Authenticity Guarantee:</strong> No actual software screenshot files were found in the project folder yet. To maintain complete honesty, placeholder slots are shown below instead of fabricated images. Place real PNG/WebP captures in <code>assets/images/screenshots/</code> and update their paths in <code>assets/js/site-config.js</code> to display them here automatically.
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter screenshots by category">
+          <button type="button" class="filter-btn active" data-shot-filter="all">All Screens</button>
+          <button type="button" class="filter-btn" data-shot-filter="overview">Dashboard</button>
+          <button type="button" class="filter-btn" data-shot-filter="billing">Billing &amp; Invoice</button>
+          <button type="button" class="filter-btn" data-shot-filter="inventory">Products &amp; Stock</button>
+          <button type="button" class="filter-btn" data-shot-filter="parties">Customers &amp; Suppliers</button>
+          <button type="button" class="filter-btn" data-shot-filter="reports">Reports &amp; Cash</button>
+        </div>
+
+        <div class="grid grid-3" id="screenshot-gallery-grid"></div>
+      </div>
+    </section>
+
+    <div class="lightbox" id="screenshot-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="lightbox-content">
+        <div class="lightbox-header">
+          <h4 id="lightbox-title">Screenshot Preview</h4>
+          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+        </div>
+        <div class="lightbox-body" id="lightbox-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Dukaan Hisab — Private Admin Panel Stylesheet
+   Separate from public storefront styles.
+   ========================================================================== */
+
+body.admin-body {
+  background: var(--slate-100);
+  color: var(--slate-700);
+  min-height: 100vh;
+}
+
+.admin-auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 15%, rgba(37, 99, 235, 0.28), transparent 60%),
+    linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+}
+
+.admin-auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 38px 34px;
+  box-shadow: 0 30px 60px -15px rgba(2, 8, 23, 0.55);
+}
+
+.admin-shell {
+  display: none;
+  min-height: 100vh;
+  grid-template-columns: 268px 1fr;
+}
+
+.admin-shell.unlocked {
+  display: grid;
+}
+
+.admin-sidebar {
+  background: var(--navy-950);
+  color: #CBD5E1;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.admin-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.admin-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 0;
+  background: transparent;
+  color: #94A3B8;
+  font-size: 0.91rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.admin-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+}
+
+.admin-nav-btn.active {
+  background: var(--royal-600);
+  color: var(--white);
+}
+
+.admin-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--slate-200);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.admin-content {
+  padding: 28px;
+  flex: 1;
+}
+
+.admin-panel {
+  display: none;
+}
+
+.admin-panel.active {
+  display: block;
+}
+
+.admin-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-xs);
+}
+
+.admin-card h3 {
+  margin-bottom: 6px;
+  font-size: 1.15rem;
+}
+
+.admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.admin-stat {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.admin-stat span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--navy-900);
+  margin-top: 6px;
+}
+
+.admin-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .admin-shell.unlocked {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    z-index: 100;
+    width: 268px;
+    transition: left var(--transition);
+  }
+
+  .admin-sidebar.open {
+    left: 0;
+  }
+
+  .admin-menu-toggle {
+    display: inline-flex;
+  }
+
+  .admin-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-content {
+    padding: 18px;
+  }
+}

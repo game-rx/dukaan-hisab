@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 52" role="img" aria-label="Dukaan Hisab Logo Light">
+  <defs>
+    <linearGradient id="dh-grad-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="44" height="44" rx="11" fill="url(#dh-grad-l)"/>
+  <path d="M13 18h22v2.5H13z" fill="#FFFFFF" opacity="0.95"/>
+  <path d="M15 20.5h18v15a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2v-15z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="19" y="25" width="4.5" height="8" rx="1" fill="#BFDBFE"/>
+  <rect x="25.5" y="22.5" width="4.5" height="10.5" rx="1" fill="#FFFFFF"/>
+  <path d="M12 18l2.5-5h19l2.5 5" fill="none" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="58" y="27" font-family="'Plus Jakarta Sans','Inter','Segoe UI',sans-serif" font-size="21" font-weight="800" fill="#FFFFFF" letter-spacing="-0.4">Dukaan <tspan fill="#93C5FD">Hisab</tspan></text>
+  <text x="58" y="41" font-family="'Inter','Segoe UI',sans-serif" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="1.2">BY ALFA K DEVELOPER GROUP</text>
+</svg>

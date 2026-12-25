@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Dukaan Hisab | Alfa K Developer Group</title>
+  <meta name="description" content="Contact Dukaan Hisab support team at dukaanhisaab@gmail.com for product questions, licensing inquiries, or technical assistance." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-lang="en">
+  <div id="site-header-slot"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Contact Us</span></nav>
+        <h1><span class="lang-en">Contact Us</span><span class="lang-hi">संपर्क करें</span></h1>
+        <p><span class="lang-en">Have a question about Dukaan Hisab, launch pricing, or Windows setup? Reach Alfa K Developer Group directly.</span><span class="lang-hi">Dukaan Hisab, मूल्य या Windows सेटअप के बारे में कोई सवाल है? सीधे Alfa K Developer Group से संपर्क करें।</span></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-2" style="grid-template-columns:0.85fr 1.15fr;align-items:start;gap:32px;">
+          <div>
+            <div class="card card-navy card-static">
+              <h3>Official Support Channels</h3>
+              <p style="color:#CBD5E1;">Reach our team using the official email below for inquiries, pre-launch updates, or technical assistance.</p>
+
+              <div style="margin:24px 0;padding:18px;border-radius:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);">
+                <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:#93C5FD;font-weight:700;">Official Email</div>
+                <a href="mailto:dukaanhisaab@gmail.com" style="font-size:1.15rem;font-weight:700;color:#FFFFFF;word-break:break-all;">dukaanhisaab@gmail.com</a>
+              </div>
+
+              <div style="font-size:0.92rem;color:#CBD5E1;">
+                <p><strong>Developer:</strong> Alfa K Developer Group</p>
+                <p><strong>Product:</strong> Dukaan Hisab (Windows Desktop EXE)</p>
+                <p class="mb-0"><strong>Languages Supported:</strong> Hindi &amp; English</p>
+              </div>
+            </div>
+
+            <div class="card card-static mt-3">
+              <h4>Quick Links Before Messaging</h4>
+              <ul class="check-list">
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><a href="faq.html">Read Frequently Asked Questions</a></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><a href="system-requirements.html">Check Windows System Requirements</a></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><a href="pricing.html">View Pricing &amp; Lifetime License Model</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card card-static">
+            <h2>Send a Message</h2>
+            <p class="text-muted">Complete the form below to prepare your support inquiry for <strong>dukaanhisaab@gmail.com</strong>.</p>
+
+            <form id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="contact-name">Your Name <span class="req">*</span></label>
+                  <input type="text" id="contact-name" class="form-control" placeholder="Enter your name" required />
+                  <span class="form-error">Please enter your name.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-email">Email Address <span class="req">*</span></label>
+                  <input type="email" id="contact-email" class="form-control" placeholder="you@example.com" required />
+                  <span class="form-error">Please enter a valid email address.</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject">Subject <span class="req">*</span></label>
+                <input type="text" id="contact-subject" class="form-control" placeholder="e.g. Launch Pricing / Feature Inquiry / Support" required />
+                <span class="form-error">Please enter a subject.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">Message <span class="req">*</span></label>
+                <textarea id="contact-message" class="form-control" placeholder="How can our team help you?" required></textarea>
+                <span class="form-error">Please enter a message (at least 10 characters).</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg">Validate &amp; Prepare Email</button>
+              <div id="contact-form-feedback" class="alert alert-info mt-3" style="display:none;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
